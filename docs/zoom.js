@@ -24,11 +24,10 @@
     caption.animate([{ opacity: 0 }, {}], timing);
     big.animate([small, { transform: 'none' }], timing);
   };
-  const open = async (img) => {
+  const open = async (img, text = img.closest('figure, article').querySelector('figcaption, h3')) => {
     thumb = img;
-    big.src = img.currentSrc || img.src;
+    big.src = img.dataset.large || img.currentSrc || img.src;
     big.alt = img.alt;
-    const text = img.closest('figure, article').querySelector('figcaption, h3');
     caption.replaceChildren(...(text?.cloneNode(true).childNodes || []));
     await big.decode().catch(() => {});
     dialog.showModal();
@@ -45,6 +44,8 @@
       closing = false;
     }, duration);
   };
+
+  window.zoomPhoto = open; // used by the map on the Sfeer page
 
   for (const img of document.querySelectorAll('.history figure img, .lend article > img')) {
     const button = document.createElement('button');

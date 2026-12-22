@@ -1,0 +1,82 @@
+// Puts the photos of the page on a map: hover shows a preview, click opens the photo large (zoom.js).
+// Each <figure> carries data-lat, data-lon and a <time datetime>; season and year come from that date.
+(() => {
+  const seasons = ['Winter', 'Lente', 'Zomer', 'Herfst'];
+  const list = document.querySelector('.photos');
+  const bar = document.querySelector('.filters');
+  const empty = document.querySelector('.no-results');
+  const photos = [...list.querySelectorAll('figure')].map((figure) => {
+    const [year, month] = figure.querySelector('time').dateTime.split('-');
+    return { figure, year, season: seasons[Math.floor((month % 12) / 3)] };
+  });
+
+  const box = document.querySelector('.map');
+  box.hidden = false;
+  list.hidden = true;
+  const map = L.map(box, { minZoom: 12, maxZoom: 19, maxBounds: [[51.87, 4.70], [51.98, 4.94]] });
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: 'Kaart: <a href="https://www.pdok.nl">Kadaster / PDOK</a>',
+  }).addTo(map);
+  map.fitBounds(photos.map((p) => [p.figure.dataset.lat, p.figure.dataset.lon]), { padding: [50, 50], maxZoom: 17 });
+
+  for (const p of photos) {
+    const img = p.figure.querySelector('img');
+    const caption = p.figure.querySelector('figcaption');
+    const dot = img.cloneNode();
+    const preview = document.createElement('div');
+    preview.append(img.cloneNode(), ...caption.cloneNode(true).childNodes);
+    p.marker = L.marker([p.figure.dataset.lat, p.figure.dataset.lon], {
+      icon: L.divIcon({ className: 'pin', html: dot, iconSize: [48, 48] }), alt: img.alt, riseOnHover: true,
+    });
+    const tip = L.tooltip({ className: 'preview', opacity: 1 }).setContent(preview);
+    const show = () => {
+      // Open towards the middle, so the preview stays inside the map.
+      const { x, y } = map.latLngToContainerPoint(p.marker.getLatLng());
+      const size = map.getSize();
+      const side = x < 160 ? 'right' : x > size.x - 160 ? 'left' : y < size.y / 2 ? 'bottom' : 'top';
+      tip.options.direction = side;
+      tip.options.offset = { right: [26, 0], left: [-26, 0], bottom: [0, 26], top: [0, -26] }[side];
+      tip.setLatLng(p.marker.getLatLng()).addTo(map);
+    };
+    const hide = () => tip.remove();
+    p.marker.on('add', () => {
+      const el = p.marker.getElement();
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(); });
+      el.addEventListener('pointerleave', hide);
+      el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(); });
+      el.addEventListener('blur', hide);
+    });
+    const open = () => { hide(); window.zoomPhoto(dot, caption); };
+    p.marker.on('click', open);
+    p.marker.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') open(); });
+  }
+
+  let season = '';
+  let year = '';
+  const update = () => {
+    for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.season === season);
+    let shown = 0;
+    for (const p of photos) {
+      const match = (!season || p.season === season) && (!year || p.year === year);
+      if (match) { p.marker.addTo(map); shown++; } else p.marker.remove();
+    }
+    empty.hidden = shown > 0;
+  };
+  for (const s of ['', ...['Lente', 'Zomer', 'Herfst', 'Winter'].filter((x) => photos.some((p) => p.season === x))]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.season = s;
+    b.textContent = s || 'Alles';
+    b.addEventListener('click', () => { season = s; update(); });
+    bar.append(b);
+  }
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', 'Jaar');
+  select.add(new Option('Alle jaren', ''));
+  for (const y of [...new Set(photos.map((p) => p.year))].sort().reverse()) select.add(new Option(y));
+  select.addEventListener('change', () => { year = select.value; update(); });
+  bar.append(select);
+  bar.hidden = false;
+  update();
+})();

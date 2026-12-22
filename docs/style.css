@@ -100,7 +100,7 @@ main.page{padding:8px var(--gut) 48px}
 
 /* Sfeer: photos on a map */
 .mood{padding-top:0!important}
-.map{height:clamp(400px,calc(100dvh - 250px),760px);border-radius:4px;background:#fff;border:1px solid var(--line);font:inherit;z-index:0;isolation:isolate}
+.map{height:clamp(400px,calc(100dvh - 250px),760px);border-radius:4px;background:#eaf4e1;border:1px solid var(--line);font:inherit;z-index:0;isolation:isolate}
 .map .leaflet-tile-pane{filter:url(#sitekleuren)}
 .map .pin{border:3px solid #fff;border-radius:50%;background:var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.45);overflow:hidden;cursor:zoom-in}
 .map .pin:hover,.map .pin:focus-visible{border-color:var(--gold)}

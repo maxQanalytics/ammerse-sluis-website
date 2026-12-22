@@ -46,14 +46,10 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 .hero .star{position:absolute;width:640px;left:calc(50% - 470px);top:-90px;fill:var(--gold-deep)}
 .hero .text{position:relative;padding:48px 40px 48px var(--gut);align-self:center}
 .hero h1{font-size:clamp(52px,7vw,84px);line-height:1}
-.hero .text p{font-size:22px;line-height:1.4;margin:14px 0 26px;max-width:26ch}
+.hero .text p{font-size:22px;line-height:1.4;margin:14px 0 0;max-width:26ch}
 .hero figure{position:relative}
 .hero figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:38% 50%}
 .hero figcaption{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-size:14px;padding:6px 14px}
-.button{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:18px;padding:11px 20px;border-radius:3px;text-decoration:none;margin:0 10px 10px 0}
-.button:hover{background:#33373d}
-.button.light{background:#fff;color:var(--ink)}
-.button.light:hover{background:var(--gold-pale)}
 .band{padding:48px var(--gut)}
 .band.grey{background:#f3f3f4}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px;margin-bottom:18px}
@@ -178,8 +174,8 @@ nav a{padding:6px 10px 7px;font-size:16px}
 nav a:not([aria-current]){padding-left:0;padding-right:0}
 .hero{grid-template-columns:1fr;min-height:0}
 .hero .text{padding:20px 20px 22px}
-.hero h1{font-size:40px;margin-bottom:6px}
-.hero .text p{font-size:18px;max-width:none;margin-bottom:14px}
+.hero h1{font-size:40px}
+.hero .text p{font-size:18px;max-width:none;margin-top:8px}
 .hero .star{left:-120px;width:520px}
 .hero figure img{position:static;aspect-ratio:4/3;height:auto}
 .band{padding-top:34px;padding-bottom:34px}

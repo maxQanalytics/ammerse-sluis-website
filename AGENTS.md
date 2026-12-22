@@ -10,4 +10,4 @@ Website about the street Sluis in Groot-Ammers. Plain HTML, no build step, text 
 - The site is `docs/`; GitHub Pages publishes it from `main` on every push.
 - This repo is public: never commit names, addresses, contact details or other personal data of residents. Exception: the Uitlenen page shows the street address of an item when the lender has asked for that; still no names or contact details.
 - Tags: news items and Uitlenen items carry `data-tags` (comma separated) plus visible tag labels; `docs/filter.js` builds the filter buttons from `data-tags`, and a period dropdown on pages whose items have a `<time datetime>`.
-- Images: openly licensed only, with maker and licence credited in the page footer. No Google Maps or Street View images.
+- Images: openly licensed only, with maker and licence credited in the caption of the picture itself (class `credit`); text sources go under the text they belong to, not in the footer. No Google Maps or Street View images.

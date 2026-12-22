@@ -24,7 +24,7 @@
     thumb = img;
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
-    caption.textContent = img.closest('figure').querySelector('figcaption')?.textContent || '';
+    caption.replaceChildren(...(img.closest('figure').querySelector('figcaption')?.cloneNode(true).childNodes || []));
     await big.decode().catch(() => {});
     dialog.showModal();
     move('normal');
@@ -49,6 +49,6 @@
     button.append(img);
     button.addEventListener('click', () => open(img));
   }
-  dialog.addEventListener('click', close);
+  dialog.addEventListener('click', (e) => { if (!e.target.closest('a')) close(); });
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 })();

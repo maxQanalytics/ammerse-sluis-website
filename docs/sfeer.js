@@ -56,6 +56,7 @@
     const dot = img.cloneNode();
     const preview = document.createElement('div');
     preview.className = 'polaroid';
+    preview.style.transform = `rotate(${[-4, 2.5, -1.5, 4.5, -3, 3.5, -5, 1.5][photos.indexOf(p) % 8]}deg)`;
     preview.append(img.cloneNode(), ...caption.cloneNode(true).childNodes);
     p.marker = L.marker([p.figure.dataset.lat, p.figure.dataset.lon], {
       icon: L.divIcon({ className: 'pin', html: dot, iconSize: [48, 48] }), alt: img.alt, riseOnHover: true,

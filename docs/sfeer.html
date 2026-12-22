@@ -2,94 +2,10 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sfeer | Sluis, Groot-Ammers</title>
-<meta name="description" content="Foto's van Sluis en Groot-Ammers op de kaart, per seizoen en jaar.">
-<link rel="icon" type="image/svg+xml" href="img/wapen.svg">
-<link rel="stylesheet" href="leaflet.css?v=a7837102">
-<link rel="stylesheet" href="style.css?v=d718fda3">
+<title>Beeld | Sluis, Groot-Ammers</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ammersesluis.nl/beeld">
+<meta http-equiv="refresh" content="0; url=beeld">
 </head>
-<body>
-<div class="mast">
-<a class="brand" href="./"><img src="img/wapen.svg" width="220" height="268" alt=""><span><b>Sluis</b>Groot-Ammers</span></a>
-<nav aria-label="Hoofdmenu">
-<a href="./">Home</a>
-<a href="nieuws">Nieuws</a>
-<a href="uitlenen">Uitlenen</a>
-<a href="sfeer" aria-current="page">Sfeer</a>
-<a href="geschiedenis">Geschiedenis</a>
-</nav>
-</div>
-<header class="strip">
-<h1>Sfeer</h1>
-<p>Foto's van Sluis en omgeving op de kaart</p>
-</header>
-<main class="page mood">
-<div class="filters" hidden></div>
-<p class="no-results" hidden>Geen foto's in deze periode.</p>
-<!-- Recolours the map to the colours of the site: soft light blue water, gold roads, grey houses on very light grass green -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sitekleuren" color-interpolation-filters="sRGB"><feColorMatrix values="0.165 0.752 -0.199 0.000 0.200 0.051 0.507 0.291 0.000 0.109 0.504 -1.813 1.809 0.000 0.382 0 0 0 1 0"/></filter></svg>
-<div class="map" hidden></div>
-<div class="photos">
-<figure data-lat="51.92295" data-lon="4.8113">
-<img src="img/sfeer/krib-klein.jpg" data-large="img/sfeer/krib.jpg" width="360" height="270" alt="Stenen krib in de rivier met een klein strandje en riet">
-<figcaption><b>Krib met strandje aan de Lek</b> <time datetime="2026-07-13">13 juli 2026</time></figcaption>
-</figure>
-<figure data-lat="51.92235" data-lon="4.8127">
-<img src="img/sfeer/huizen-dijk-klein.jpg" data-large="img/sfeer/huizen-dijk.jpg" width="360" height="270" alt="Bakstenen huizen met rood-witte luiken langs een weg onder aan een groene dijk">
-<figcaption><b>Huizen met rood-witte luiken onder aan de dijk</b> <time datetime="2026-06-09">9 juni 2026</time></figcaption>
-</figure>
-<figure data-lat="51.92155" data-lon="4.81235">
-<img src="img/sfeer/zwaan-sloot-klein.jpg" data-large="img/sfeer/zwaan-sloot.jpg" width="360" height="270" alt="Grasveld vol madeliefjes met een zwaan in de sloot ernaast">
-<figcaption><b>Madeliefjes en een zwaan langs de sloot</b> <time datetime="2026-04-26">26 april 2026</time></figcaption>
-</figure>
-<figure data-lat="51.92182" data-lon="4.81215">
-<img src="img/sfeer/zwarte-schuur-klein.jpg" data-large="img/sfeer/zwarte-schuur.jpg" width="360" height="270" alt="Zwarte houten schuur op een groen grasveld in de zon">
-<figcaption><b>Zwarte houten schuur in de tuin</b> <time datetime="2026-04-26">26 april 2026</time></figcaption>
-</figure>
-<figure data-lat="51.92125" data-lon="4.81255">
-<img src="img/sfeer/rivierkreeft-klein.jpg" data-large="img/sfeer/rivierkreeft.jpg" width="360" height="270" alt="Donkere rivierkreeft op houten planken">
-<figcaption><b>Rivierkreeft op de vlonder</b> <time datetime="2026-11-02">2 november 2026</time></figcaption>
-</figure>
-<figure data-lat="51.92085" data-lon="4.8122">
-<img src="img/sfeer/polder-klein.jpg" data-large="img/sfeer/polder.jpg" width="360" height="270" alt="Brede sloot met daarachter vlakke groene weilanden onder een blauwe lucht">
-<figcaption><b>Uitzicht over de polder</b> <time datetime="2026-11-05">5 november 2026</time></figcaption>
-</figure>
-<figure data-lat="51.915458" data-lon="4.825702">
-<img src="img/sfeer/molen-ammerse-kade-klein.jpg" data-large="img/sfeer/molen-ammerse-kade.jpg" width="360" height="240" alt="Molen met schuren en een steiger langs het water">
-<figcaption><b>Molen aan de Ammerse Kade</b> <time datetime="2011-07-10">10 juli 2011</time></figcaption>
-</figure>
-<figure data-lat="51.918253" data-lon="4.822226">
-<img src="img/sfeer/molen-boezem-klein.jpg" data-large="img/sfeer/molen-boezem.jpg" width="360" height="240" alt="Molen tussen het riet onder een lucht met witte wolken">
-<figcaption><b>Molen langs de boezem</b> <time datetime="2011-07-10">10 juli 2011</time></figcaption>
-</figure>
-<figure data-lat="51.923297" data-lon="4.816875">
-<img src="img/sfeer/kerktoren-klein.jpg" data-large="img/sfeer/kerktoren.jpg" width="238" height="360" alt="Kerktoren met spits, gezien tussen de huizen door">
-<figcaption><b>De kerktoren van Groot-Ammers</b> <time datetime="2011-07-10">10 juli 2011</time></figcaption>
-</figure>
-<figure data-lat="51.91685104" data-lon="4.82488585">
-<img src="img/sfeer/ammersekade-klein.jpg" data-large="img/sfeer/ammersekade.jpg" width="360" height="240" alt="Molen aan het water met bloemen op de oever en het dorp op de achtergrond">
-<figcaption><b>Groot-Ammers vanaf de kade</b> <time datetime="2016-06-30">30 juni 2016</time></figcaption>
-</figure>
-<figure data-lat="51.928415" data-lon="4.818228">
-<img src="img/sfeer/schip-isalah-klein.jpg" data-large="img/sfeer/schip-isalah.jpg" width="360" height="240" alt="Binnenvaartschip op de rivier met bomen op de oever">
-<figcaption><b>De Isalah op de Lek</b> <time datetime="2023-07-10">10 juli 2023</time></figcaption>
-</figure>
-<figure data-lat="51.924928" data-lon="4.81222">
-<img src="img/sfeer/schip-primera-klein.jpg" data-large="img/sfeer/schip-primera.jpg" width="360" height="240" alt="Lang vrachtschip op de rivier onder een lucht met grote wolken">
-<figcaption><b>De Primera op de Lek</b> <time datetime="2023-07-10">10 juli 2023</time></figcaption>
-</figure>
-</div>
-</main>
-<footer>
-<div>
-<p><b>Sluis, Groot-Ammers</b></p>
-<p>Een initiatief van bewoners van Sluis</p>
-</div>
-<p>© 2026 · <a href="bronnen#sfeer">Bronnen en foto's</a></p>
-</footer>
-<script src="leaflet.js?v=db49d009"></script>
-<script src="zoom.js?v=e1f34a56"></script>
-<script src="sfeer.js?v=c7d31ac8"></script>
-</body>
+<body><p><a href="beeld">Deze pagina heet nu Beeld</a></p></body>
 </html>

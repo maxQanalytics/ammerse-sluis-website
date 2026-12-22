@@ -107,7 +107,7 @@ main.page{padding:8px var(--gut) 48px}
 .map .pin img{width:100%;height:100%;object-fit:cover}
 .map .preview{padding:0;border:0;background:none;box-shadow:none;white-space:normal}
 .map .preview::before{display:none}
-.preview .polaroid{width:266px;padding:11px 11px 13px;background:#fff;color:var(--ink);text-align:center;font:600 18px/1.2 "Zilla Slab",Georgia,serif;box-shadow:0 5px 20px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.preview .polaroid{width:266px;padding:11px 11px 13px;background:#fff;color:var(--ink);text-align:center;font:600 18px/1.2 "Zilla Slab",Georgia,serif;box-shadow:0 5px 20px rgba(0,0,0,.4)}
 .preview .polaroid img{width:100%;height:auto;max-height:260px;object-fit:cover;margin-bottom:10px}
 .preview b,.preview time{display:block}
 .preview time{margin-top:3px;font-size:15px;color:var(--soft)}
@@ -124,6 +124,15 @@ main.page{padding:8px var(--gut) 48px}
 .history h2{font-size:26px;line-height:1.3;margin-bottom:4px}
 .history figure{margin-top:10px;max-width:570px}
 .history figure.tall{max-width:360px}
+.then-now{height:460px;margin-top:12px;border:1px solid var(--line);border-radius:4px;position:relative;z-index:0;overflow:hidden}
+.then-now .line{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--gold);z-index:900;pointer-events:none}
+.then-now .when{position:absolute;top:12px;left:56px;z-index:900;padding:3px 11px;background:#fff;border-radius:3px;font-size:16px;pointer-events:none}
+.then-now .today{left:auto;right:12px}
+.then-now input{position:absolute;inset:calc(50% - 24px) 0 auto;width:100%;height:48px;margin:0;z-index:901;background:none;-webkit-appearance:none;appearance:none;pointer-events:none;outline-offset:-2px}
+.then-now input::-webkit-slider-runnable-track{height:48px;background:none}
+.then-now input::-moz-range-track{height:48px;background:none}
+.then-now input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border:3px solid #fff;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:ew-resize;pointer-events:auto;touch-action:none}
+.then-now input::-moz-range-thumb{box-sizing:border-box;width:48px;height:48px;border:3px solid #fff;border-radius:50%;background:var(--gold);box-shadow:0 2px 8px rgba(0,0,0,.45);cursor:ew-resize;pointer-events:auto;touch-action:none}
 .history>figure{max-width:850px;margin:0 0 24px 210px}
 .history>figure img{aspect-ratio:3/1;height:auto;object-fit:cover;object-position:50% 76%}
 
@@ -166,6 +175,7 @@ nav a:not([aria-current]){padding-left:0;padding-right:0}
 .sources ul{columns:1}
 .history section{grid-template-columns:1fr}
 .history section>div{padding-left:18px;padding-bottom:20px}
+.then-now{height:400px}
 .history>figure{margin-left:0}
 .history>figure img{aspect-ratio:12/5}
 .zoomed{padding:10px}

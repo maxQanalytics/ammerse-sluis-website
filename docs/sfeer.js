@@ -62,6 +62,7 @@
     });
     const tip = L.tooltip({ className: 'preview', opacity: 1 }).setContent(preview);
     const show = () => {
+      if (matchMedia('(hover: none)').matches) return; // phones and tablets: no preview, a tap opens the photo
       new Image().src = img.dataset.large; // fetch the large photo early, so a click opens it at once
       // Open beside the pin, on the side with the most room, and keep the whole preview inside the map.
       const at = map.latLngToContainerPoint(p.marker.getLatLng()).add(p.shift);

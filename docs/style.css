@@ -17,16 +17,17 @@ img,svg{display:block;width:100%;height:auto}
 figure{margin:0}
 figcaption{font-size:15px;line-height:1.4;color:var(--soft);padding-top:8px}
 
-/* Masthead */
-.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:12px var(--gut)}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;line-height:1.2}
+/* Masthead: blue bar, the current page is a white tab */
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;min-height:80px;padding:0 var(--gut);background:var(--blue);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;padding:10px 0;color:#fff;text-decoration:none;line-height:1.2}
 .brand img{width:auto;height:56px}
 .brand b{display:block;font-size:26px}
-nav{display:flex;gap:28px;font-size:18px;font-weight:600}
-nav a{padding:8px 0 5px;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
-nav a:hover{border-color:var(--line)}
-nav a[aria-current]{border-color:var(--gold)}
-.strip{border-top:1px solid var(--line);padding:18px var(--gut) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+nav{display:flex;align-items:flex-end;gap:4px;font-size:19px;font-weight:600}
+nav a{padding:14px 20px 13px;color:#fff;text-decoration:none;border-radius:6px 6px 0 0}
+nav a:hover{background:#2d62a8}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+.mast :focus-visible{outline-color:var(--gold)}
+.strip{padding:18px var(--gut) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
 .strip h1{font-size:32px}
 .strip p{font-size:18px;margin:0}
 
@@ -110,9 +111,10 @@ footer li{break-inside:avoid;margin-bottom:4px}
 footer p{margin:0}
 
 @media (max-width:760px){
-.mast{padding-top:10px;padding-bottom:0}
+.mast{min-height:0}
 .brand img{height:44px}
-nav{width:100%;justify-content:space-between;gap:8px;font-size:17px}
+nav{width:100%;justify-content:space-between;gap:0}
+nav a{padding:9px 10px 8px;font-size:16px}
 .hero{grid-template-columns:1fr;min-height:0}
 .hero .text{padding:32px 20px}
 .hero .star{left:-120px;width:520px}

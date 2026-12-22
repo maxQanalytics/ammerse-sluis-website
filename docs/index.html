@@ -8,29 +8,15 @@
 <meta property="og:title" content="Sluis, Groot-Ammers">
 <meta property="og:description" content="Een straat aan de Lekdijk, tussen de Lek en de Ammersche Boezem.">
 <link rel="icon" href="data:,">
-<style>
-:root{--ink:#1d2b2a;--soft:#53625f;--line:#d5ddda;--bg:#fbfcfb;--accent:#1f5f5b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
-main,footer{max-width:960px;margin:0 auto;padding:0 20px}
-header{max-width:960px;margin:0 auto;padding:56px 20px 28px}
-h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0 0 12px;font-weight:normal}
-h2{font-size:28px;line-height:1.25;font-weight:normal;margin:56px 0 12px}
-p{max-width:65ch;margin:0 0 16px}
-header p{font-size:21px;color:var(--soft);margin:0}
-a{color:var(--accent)}
-figure{margin:0}
-img,svg{display:block;width:100%;height:auto}
-figcaption{font-size:15px;line-height:1.45;color:var(--soft);padding-top:8px}
-.map text{font-family:Georgia,serif;fill:#fff;stroke:#10201f;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
-.wide{margin-top:28px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
-.row img{aspect-ratio:4/3;object-fit:cover}
-footer{margin-top:64px;padding-top:20px;padding-bottom:48px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
-footer ul{padding-left:18px;margin:0}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav aria-label="Hoofdmenu">
+<a href="./" aria-current="page">Home</a>
+<a href="geschiedenis.html">Geschiedenis</a>
+<a href="nieuws.html">Nieuws</a>
+<a href="spullen-lenen.html">Spullen lenen</a>
+</nav>
 <header>
 <h1>Sluis</h1>
 <p>Een straat in Groot-Ammers, aan de Lekdijk</p>
@@ -48,13 +34,14 @@ footer ul{padding-left:18px;margin:0}
 
 <h2>De straat</h2>
 <p>De Sluis volgt de Lekdijk aan de westkant van het dorp. Aan de ene kant ligt de rivier, aan de andere kant beginnen de polders van de Alblasserwaard. Halverwege takt de Ammerse Kade af, langs het water van de boezem.</p>
+<figure class="half">
+<img src="img/sluis-11-2004.jpg" width="1280" height="1280" loading="lazy" alt="Bakstenen huizen aan de Sluis met versierde lijstgevels">
+<figcaption>Sluis 11-11a in januari 2004. De huizen zijn van omstreeks 1890 en hebben lijstgevels met friezen.</figcaption>
+</figure>
 
 <h2>Water en dijk</h2>
 <p>De Ammersche Boezem werd tussen 1300 en 1400 gegraven en mondde via een sluis uit in de Lek. Die sluis is niet meer in gebruik, maar de boezem speelt nog steeds een rol in het waterpeil van de Alblasserwaard.</p>
-<figure class="wide">
-<img src="img/groot-ammers-tekening.jpg" width="1280" height="821" loading="lazy" alt="Oude tekening van zeilschepen op de Lek met de kerktoren van Groot-Ammers op de achtergrond">
-<figcaption>Gezicht op Groot-Ammers over de Lek, getekend door Cornelis Pronk tussen 1720 en 1740. Collectie Rijksmuseum.</figcaption>
-</figure>
+<p><a href="geschiedenis.html">Meer over de geschiedenis</a></p>
 
 <h2>In de buurt</h2>
 <div class="row">
@@ -67,7 +54,7 @@ footer ul{padding-left:18px;margin:0}
 <p>Bronnen</p>
 <ul>
 <li>Luchtfoto: <a href="https://www.pdok.nl">PDOK</a> / Beeldmateriaal.nl, <a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, namen toegevoegd</li>
-<li>Tekening: <a href="https://commons.wikimedia.org/wiki/File:Gezicht_op_het_dorp_Groot-Ammers_over_de_Lek,_RP-T-1899-A-4240.jpg">Rijksmuseum</a>, CC0</li>
+<li>Sluis 11-11a: <a href="https://commons.wikimedia.org/wiki/File:Overzicht_lijstgevels_versierd_met_friezen_-_Groot-Ammers_-_20368839_-_RCE.jpg">Gerard Dukker, Rijksdienst voor het Cultureel Erfgoed</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a></li>
 <li>Kerktoren: <a href="https://commons.wikimedia.org/wiki/File:Groot_Ammers_-_panoramio.jpg">Han Jongeneel</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.nl">CC BY 3.0</a>, bijgesneden</li>
 <li>Molen: <a href="https://commons.wikimedia.org/wiki/File:Groot-Ammers_De_Achtkante_Molen_foto_1.jpg">Quistnix</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/deed.nl">CC BY-SA 2.5</a>, bijgesneden</li>
 <li>Lek: <a href="https://commons.wikimedia.org/wiki/File:ENI_02326537_PRIMERA_(01).jpg">S.J. de Waard</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, bijgesneden</li>

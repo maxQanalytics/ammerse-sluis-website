@@ -7,7 +7,7 @@
 <meta name="description" content="Foto's van Sluis en Groot-Ammers op de kaart, per seizoen en jaar.">
 <link rel="icon" type="image/svg+xml" href="img/wapen.svg">
 <link rel="stylesheet" href="leaflet.css?v=a7837102">
-<link rel="stylesheet" href="style.css?v=6beb4143">
+<link rel="stylesheet" href="style.css?v=554e6989">
 </head>
 <body>
 <div class="mast">
@@ -27,8 +27,8 @@
 <main class="page mood">
 <div class="filters" hidden></div>
 <p class="no-results" hidden>Geen foto's in deze periode.</p>
-<!-- Recolours the grey map: old paper with a hint of polder green, gold roads, terracotta houses, blue-grey water -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="papier" color-interpolation-filters="sRGB"><feColorMatrix values="0.737 -0.143 -0.008 0.000 0.346 -0.918 2.580 0.012 0.000 -0.741 -1.110 1.995 0.833 0.000 -0.894 0 0 0 1 0"/></filter></svg>
+<!-- Recolours the map to the colours of the site: blue water, gold roads, grey houses on white -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sitekleuren" color-interpolation-filters="sRGB"><feColorMatrix values="2.738 -1.956 0.261 0.000 -0.043 2.224 -1.884 0.638 0.000 0.022 2.235 -3.585 2.241 0.000 0.109 0 0 0 1 0"/></filter></svg>
 <div class="map" hidden></div>
 <div class="photos">
 <figure data-lat="51.92295" data-lon="4.8113">

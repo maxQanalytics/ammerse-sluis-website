@@ -100,7 +100,7 @@
     spread();
     empty.hidden = shown > 0;
   };
-  for (const s of ['', ...['Lente', 'Zomer', 'Herfst', 'Winter'].filter((x) => photos.some((p) => p.season === x))]) {
+  for (const s of ['', 'Lente', 'Zomer', 'Herfst', 'Winter']) {
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.season = s;

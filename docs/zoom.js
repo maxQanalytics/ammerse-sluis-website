@@ -2,6 +2,7 @@
 (() => {
   const dialog = document.createElement('dialog');
   dialog.className = 'zoomed';
+  dialog.tabIndex = -1;
   const big = document.createElement('img');
   const caption = document.createElement('p');
   dialog.append(big, caption);
@@ -27,6 +28,7 @@
     caption.replaceChildren(...(img.closest('figure').querySelector('figcaption')?.cloneNode(true).childNodes || []));
     await big.decode().catch(() => {});
     dialog.showModal();
+    dialog.focus(); // keeps the focus ring off the source link
     move('normal');
   };
   const close = () => {

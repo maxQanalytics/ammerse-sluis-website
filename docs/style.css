@@ -5,7 +5,8 @@
 html{scrollbar-gutter:stable}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+main{flex:1 0 auto}
 h1,h2,h3,.brand b,.year{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
 h2{font-size:30px;margin-bottom:14px}
 h3{font-size:20px}

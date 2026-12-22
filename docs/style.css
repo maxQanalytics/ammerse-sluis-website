@@ -67,3 +67,9 @@ article .tags{margin:0 0 8px}
 .compact h2{font-size:22px;margin:24px 0 4px}
 .compact main>p{font-size:16px;line-height:1.5;margin-bottom:8px}
 .compact footer{margin-top:32px;padding-top:14px;padding-bottom:28px;font-size:14px}
+nav{align-items:center}
+nav .wapen{padding:0}
+nav .wapen img{width:auto;height:38px}
+.with-arms{display:flex;align-items:center;gap:28px}
+.with-arms>img{width:clamp(84px,16vw,130px);flex:none}
+@media (max-width:480px){nav{column-gap:10px;font-size:15px}nav .wapen img{height:32px}.with-arms{gap:18px}}

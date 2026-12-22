@@ -166,8 +166,9 @@ footer b{color:#fff}
 
 @media (max-width:760px){
 :root{--mast:76px;--strip:0px}
-/* the colour a phone shows when it bounces past the end of the page: same as the footer */
-html{background:var(--ink)}
+/* phones show the page background below the footer (behind the address bar, or when bouncing): footer colour */
+html,body{background:var(--ink)}
+main{background:var(--bg)}
 .mast{min-height:0}
 .strip{position:static}
 .brand{padding:5px 0 2px}
@@ -189,7 +190,7 @@ nav a:not([aria-current]){padding-left:0;padding-right:0}
 .filters>*{flex:none}
 .filters button,.filters select{height:40px;padding:0 14px;font-size:16px}
 .filters select,.filters .count + select{margin-left:0;margin-right:var(--gut)}
-.filters .count{order:1;margin-left:4px;position:sticky;right:0;display:flex;align-items:center;height:40px;padding:0 var(--gut) 0 12px;background:var(--bg);box-shadow:-10px 0 10px -2px var(--bg)}
+.filters .count{order:1;margin-left:-4px;position:sticky;right:0;display:flex;align-items:center;height:40px;padding:0 var(--gut) 0 18px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 14px)}
 .filters:has(.count) select{margin-right:0}
 .news article{grid-template-columns:auto auto 1fr;grid-template-rows:none;column-gap:10px;align-items:center}
 .news article>*{grid-column:auto;grid-row:1}

@@ -8,6 +8,6 @@ Website about the street Sluis in Groot-Ammers. Plain HTML, no build step, text 
 - Design: gold and black from the arms of Groot-Ammers, blue for the top bar (current page = white tab, option A in `design/kop/v0.1.1/`) and links; no yellow bar on the inner pages; colours and fonts at the top of `docs/style.css`, fonts self-hosted in `docs/fonts/` (Zilla Slab, Source Sans 3, both OFL). Page titles stay small, news and lending stay compact. Earlier designs are git tags `design-v*`.
 - Run `python3 version.py` before committing: it copies the three newest news items to the homepage and stamps css/js links with a hash so browsers pick up changes.
 - The site is `docs/`; GitHub Pages publishes it from `main` on every push.
-- This repo is public: never commit names, addresses, contact details or other personal data of residents. The Uitlenen page shows items without address or contact details.
+- This repo is public: never commit names, addresses, contact details or other personal data of residents. Exception: the Uitlenen page shows the street address of an item when the lender has asked for that; still no names or contact details.
 - Tags: news items and Uitlenen items carry `data-tags` (comma separated) plus visible tag labels; `docs/filter.js` builds the filter buttons from `data-tags`, and a period dropdown on pages whose items have a `<time datetime>`.
 - Images: openly licensed only, with maker and licence credited in the page footer. No Google Maps or Street View images.

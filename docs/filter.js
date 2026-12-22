@@ -37,7 +37,8 @@
   // When the bar is stuck to the top of the screen, go back to the first result.
   const toTop = () => {
     const start = bar.parentElement.getBoundingClientRect().top;
-    if (getComputedStyle(bar).position === 'sticky' && start < 0) window.scrollBy(0, start);
+    const { position, top } = getComputedStyle(bar);
+    if (position === 'sticky' && start < parseFloat(top)) window.scrollBy(0, start - parseFloat(top));
   };
 
   for (const t of ['', ...tags]) {

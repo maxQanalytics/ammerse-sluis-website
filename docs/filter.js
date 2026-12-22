@@ -1,5 +1,6 @@
 // Filters the items on a page: tag buttons from data-tags (comma separated), plus a
-// period dropdown when the items have a <time datetime="YYYY-MM-DD">.
+// period dropdown when the items have a <time datetime="YYYY-MM-DD">. A counter shows how many
+// items are visible; data-count on the bar holds the word for one and for more.
 (() => {
   const items = [...document.querySelectorAll('[data-tags]')];
   const bar = document.querySelector('.filters');
@@ -21,6 +22,11 @@
     ['Afgelopen 5 jaar', (d) => d >= fiveYearsAgo],
   ];
 
+  const [one, more] = bar.dataset.count.split(',');
+  const count = document.createElement('span');
+  count.className = 'count';
+  count.setAttribute('role', 'status');
+
   let tag = '';
   let inPeriod = periods[0][1];
   const update = () => {
@@ -31,6 +37,7 @@
       item.hidden = !match;
       if (match) shown++;
     }
+    count.textContent = `${shown} ${shown === 1 ? one : more}`;
     if (empty) empty.hidden = shown > 0;
   };
 
@@ -49,6 +56,7 @@
     b.addEventListener('click', () => { tag = t; update(); toTop(); });
     bar.append(b);
   }
+  bar.append(count);
   if (items.some(dateOf)) {
     const select = document.createElement('select');
     select.setAttribute('aria-label', 'Periode');

@@ -75,6 +75,8 @@ time{font-size:15px;color:var(--soft)}
 .filters button:hover{background:var(--gold-pale)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .filters select{margin-left:auto}
+.filters .count{margin-left:auto;align-self:center;font-size:15px;color:var(--ink);white-space:nowrap}
+.filters .count + select{margin-left:4px}
 .tags span{display:inline-block;padding:1px 9px;border-radius:3px;background:var(--gold-pale);font-size:14px;font-weight:600}
 
 /* News */

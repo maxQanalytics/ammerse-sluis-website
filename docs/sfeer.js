@@ -18,7 +18,37 @@
   L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: 'Kaart: <a href="https://www.pdok.nl">Kadaster / PDOK</a>',
   }).addTo(map);
-  map.fitBounds(photos.map((p) => [p.figure.dataset.lat, p.figure.dataset.lon]), { padding: [50, 50], maxZoom: 17 });
+  map.setView([51.9215, 4.8135], box.clientWidth > 700 ? 16 : 15);
+
+  // Pins that would overlap are pushed apart on the screen; zooming in brings them to their own spot.
+  const size = 50;
+  const spread = () => {
+    const shown = photos.filter((p) => map.hasLayer(p.marker));
+    for (const p of shown) {
+      p.home = map.project(p.marker.getLatLng());
+      p.at = p.home.clone();
+    }
+    for (let round = 0; round < 80; round++) {
+      let moved = false;
+      shown.forEach((a, i) => shown.slice(i + 1).forEach((b) => {
+        const gap = b.at.subtract(a.at);
+        const distance = Math.hypot(gap.x, gap.y);
+        if (distance >= size - 0.5) return;
+        const push = distance ? gap.multiplyBy((size - distance) / distance / 2) : L.point(size / 2, 0);
+        a.at = a.at.subtract(push);
+        b.at = b.at.add(push);
+        moved = true;
+      }));
+      if (!moved) break;
+    }
+    for (const p of shown) {
+      p.shift = p.at.subtract(p.home);
+      const { style } = p.marker.getElement();
+      style.marginLeft = `${p.shift.x - 24}px`;
+      style.marginTop = `${p.shift.y - 24}px`;
+    }
+  };
+  map.on('zoomend', spread);
 
   for (const p of photos) {
     const img = p.figure.querySelector('img');
@@ -32,12 +62,13 @@
     const tip = L.tooltip({ className: 'preview', opacity: 1 }).setContent(preview);
     const show = () => {
       // Open towards the middle, so the preview stays inside the map.
-      const { x, y } = map.latLngToContainerPoint(p.marker.getLatLng());
+      const at = map.latLngToContainerPoint(p.marker.getLatLng()).add(p.shift);
+      const { x, y } = at;
       const size = map.getSize();
       const side = x < 160 ? 'right' : x > size.x - 160 ? 'left' : y < size.y / 2 ? 'bottom' : 'top';
       tip.options.direction = side;
       tip.options.offset = { right: [26, 0], left: [-26, 0], bottom: [0, 26], top: [0, -26] }[side];
-      tip.setLatLng(p.marker.getLatLng()).addTo(map);
+      tip.setLatLng(map.containerPointToLatLng(at)).addTo(map);
     };
     const hide = () => tip.remove();
     p.marker.on('add', () => {
@@ -61,6 +92,7 @@
       const match = (!season || p.season === season) && (!year || p.year === year);
       if (match) { p.marker.addTo(map); shown++; } else p.marker.remove();
     }
+    spread();
     empty.hidden = shown > 0;
   };
   for (const s of ['', ...['Lente', 'Zomer', 'Herfst', 'Winter'].filter((x) => photos.some((p) => p.season === x))]) {

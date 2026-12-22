@@ -55,6 +55,7 @@
     const caption = p.figure.querySelector('figcaption');
     const dot = img.cloneNode();
     const preview = document.createElement('div');
+    preview.className = 'polaroid';
     preview.append(img.cloneNode(), ...caption.cloneNode(true).childNodes);
     p.marker = L.marker([p.figure.dataset.lat, p.figure.dataset.lon], {
       icon: L.divIcon({ className: 'pin', html: dot, iconSize: [48, 48] }), alt: img.alt, riseOnHover: true,

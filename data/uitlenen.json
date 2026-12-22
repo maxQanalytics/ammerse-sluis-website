@@ -1,0 +1,94 @@
+[
+  {
+    "naam": "Grote ladder",
+    "omschrijving": "Maximaal 12 meter hoog",
+    "soorten": ["Klussen"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "ladder.jpg",
+      "beschrijving": "Uitschuifbare ladder tegen een bakstenen huis"
+    }
+  },
+  {
+    "naam": "Mobiele lader voor een elektrische auto",
+    "omschrijving": "Van Voldt, voor een gewoon stopcontact (230 volt), maximaal 3,7 kW",
+    "soorten": ["Elektrische auto"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "voldt-lader.jpg",
+      "beschrijving": "Blauwe mobiele lader van Voldt met zwarte kabel en gewone stekker"
+    }
+  },
+  {
+    "naam": "Twilight Imperium",
+    "omschrijving": "Vierde editie. Bordspel over een strijd in de ruimte, voor 3 tot 6 spelers. Een potje duurt vaak een hele dag.",
+    "soorten": ["Spellen"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "twilight-imperium-eigen.jpg",
+      "beschrijving": "Het hele speelbord van Twilight Imperium, vierde editie, met ruimteschepen in zes kleuren"
+    }
+  },
+  {
+    "naam": "Ticket to Ride Europe",
+    "omschrijving": "Bordspel over treinreizen door Europa, voor 2 tot 5 spelers. Een potje duurt ongeveer een uur.",
+    "soorten": ["Spellen"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "ticket-to-ride-bord.jpg",
+      "beschrijving": "Het hele speelbord van Ticket to Ride Europe tijdens een potje, met rode, gele en groene treintjes"
+    }
+  },
+  {
+    "naam": "Brede vuurkorf",
+    "omschrijving": "Tulpvorm, doorsnede 50 cm, 54 cm hoog",
+    "soorten": ["Tuin"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "vuurkorf-tulp-vuur.jpg",
+      "beschrijving": "Brandend houtvuur in de vuurkorf Tulp, in het donker"
+    }
+  },
+  {
+    "naam": "Lantaarns",
+    "omschrijving": "Sfeerverlichting voor tijdens feestjes in de tuin",
+    "soorten": ["Tuin"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "lantaarns.jpg",
+      "beschrijving": "Zwarte lantaarns met warm licht bij een houten schuur in het donker",
+      "uitsnede": "50% 100%"
+    }
+  },
+  {
+    "naam": "Bomen snoeien, omhalen en kloven",
+    "omschrijving": "Hulp in de tuin bij het snoeien en omhalen van bomen en het kloven van het hout",
+    "soorten": ["Tuin", "Hulp"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "bomen-snoeien.jpg",
+      "beschrijving": "Iemand in werkkleding zaagt met een kettingzaag in een dikke boomstronk in het bos",
+      "uitsnede": "50% 24%"
+    }
+  },
+  {
+    "naam": "IT-systemen bouwen met AI",
+    "omschrijving": "Uitleg over hoe je met AI en AI-agents websites, applicaties en softwareprocessen bouwt",
+    "soorten": ["Hulp"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "ai-werkplek-2.jpg",
+      "beschrijving": "Bureau met een breed beeldscherm waarop een website in aanbouw staat"
+    }
+  },
+  {
+    "naam": "Begrotingen maken met spreadsheets",
+    "omschrijving": "Hulp bij het maken van een financiële prognose of het doorrekenen van je kosten",
+    "soorten": ["Hulp"],
+    "adres": "Sluis 57",
+    "foto": {
+      "bestand": "begrotingen-3.jpg",
+      "beschrijving": "Beeldscherm met een begroting in een spreadsheet, met tabellen en grafieken"
+    }
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "titel": "Krib met strandje aan de Lek",
+    "datum": "2026-07-13",
+    "plek": [51.92295, 4.8113],
+    "bestand": "krib.jpg",
+    "beschrijving": "Stenen krib in de rivier met een klein strandje en riet"
+  },
+  {
+    "titel": "Huizen met rood-witte luiken onder aan de dijk",
+    "datum": "2026-06-09",
+    "plek": [51.92234, 4.81236],
+    "bestand": "huizen-dijk.jpg",
+    "beschrijving": "Bakstenen huizen met rood-witte luiken langs een weg onder aan een groene dijk"
+  },
+  {
+    "titel": "Madeliefjes en een zwaan langs de sloot",
+    "datum": "2026-04-26",
+    "plek": [51.92148, 4.81272],
+    "bestand": "zwaan-sloot.jpg",
+    "beschrijving": "Grasveld vol madeliefjes met een zwaan in de sloot ernaast"
+  },
+  {
+    "titel": "Zwarte houten schuur in de tuin",
+    "datum": "2026-04-26",
+    "plek": [51.92168, 4.81252],
+    "bestand": "zwarte-schuur.jpg",
+    "beschrijving": "Zwarte houten schuur op een groen grasveld in de zon"
+  },
+  {
+    "titel": "Rivierkreeft op de vlonder",
+    "datum": "2026-11-02",
+    "plek": [51.92187, 4.81238],
+    "bestand": "rivierkreeft.jpg",
+    "beschrijving": "Donkere rivierkreeft op houten planken"
+  },
+  {
+    "titel": "Uitzicht over de polder",
+    "datum": "2026-11-05",
+    "plek": [51.92085, 4.8122],
+    "bestand": "polder.jpg",
+    "beschrijving": "Brede sloot met daarachter vlakke groene weilanden onder een blauwe lucht"
+  },
+  {
+    "titel": "Herfstnevel over de Lek",
+    "datum": "2026-10-06",
+    "plek": [51.9219, 4.8098],
+    "bestand": "herfstnevel.jpg",
+    "beschrijving": "Brede rivier in de nevel, met riet en een groene dijk aan de rechterkant"
+  },
+  {
+    "titel": "Molen aan de Ammerse Kade",
+    "datum": "2011-07-10",
+    "plek": [51.915458, 4.825702],
+    "bestand": "molen-ammerse-kade.jpg",
+    "beschrijving": "Molen met schuren en een steiger langs het water"
+  },
+  {
+    "titel": "Molen langs de boezem",
+    "datum": "2011-07-10",
+    "plek": [51.918253, 4.822226],
+    "bestand": "molen-boezem.jpg",
+    "beschrijving": "Molen tussen het riet onder een lucht met witte wolken"
+  },
+  {
+    "titel": "De kerktoren van Groot-Ammers",
+    "datum": "2011-07-10",
+    "plek": [51.923297, 4.816875],
+    "bestand": "kerktoren.jpg",
+    "beschrijving": "Kerktoren met spits, gezien tussen de huizen door"
+  },
+  {
+    "titel": "Groot-Ammers vanaf de kade",
+    "datum": "2016-06-30",
+    "plek": [51.91685104, 4.82488585],
+    "bestand": "ammersekade.jpg",
+    "beschrijving": "Molen aan het water met bloemen op de oever en het dorp op de achtergrond"
+  }
+]

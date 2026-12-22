@@ -26,7 +26,7 @@ nav{display:flex;gap:28px;font-size:18px;font-weight:600}
 nav a{padding:8px 0 5px;color:var(--ink);text-decoration:none;border-bottom:4px solid transparent}
 nav a:hover{border-color:var(--line)}
 nav a[aria-current]{border-color:var(--gold)}
-.strip{background:var(--gold);padding:10px var(--gut);display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
+.strip{border-top:1px solid var(--line);padding:18px var(--gut) 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}
 .strip h1{font-size:32px}
 .strip p{font-size:18px;margin:0}
 
@@ -90,7 +90,7 @@ main.page{padding:8px var(--gut) 48px}
 .item .tags{margin:8px 0 0}
 
 /* History */
-.history{padding-top:32px!important}
+.history{padding-top:18px!important}
 .history section{display:grid;grid-template-columns:150px 1fr;column-gap:28px}
 .history section>div{border-left:4px solid var(--gold);padding:0 0 40px 32px}
 .history section:last-of-type>div{padding-bottom:0}

@@ -166,6 +166,8 @@ footer b{color:#fff}
 
 @media (max-width:760px){
 :root{--mast:76px;--strip:0px}
+/* the colour a phone shows when it bounces past the end of the page: same as the footer */
+html{background:var(--ink)}
 .mast{min-height:0}
 .strip{position:static}
 .brand{padding:5px 0 2px}

@@ -34,19 +34,25 @@
     if (empty) empty.hidden = shown > 0;
   };
 
+  // When the bar is stuck to the top of the screen, go back to the first result.
+  const toTop = () => {
+    const start = bar.parentElement.getBoundingClientRect().top;
+    if (getComputedStyle(bar).position === 'sticky' && start < 0) window.scrollBy(0, start);
+  };
+
   for (const t of ['', ...tags]) {
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.tag = t;
     b.textContent = t || 'Alles';
-    b.addEventListener('click', () => { tag = t; update(); });
+    b.addEventListener('click', () => { tag = t; update(); toTop(); });
     bar.append(b);
   }
   if (items.some(dateOf)) {
     const select = document.createElement('select');
     select.setAttribute('aria-label', 'Periode');
     for (const [label] of periods) select.add(new Option(label));
-    select.addEventListener('change', () => { inPeriod = periods[select.selectedIndex][1]; update(); });
+    select.addEventListener('change', () => { inPeriod = periods[select.selectedIndex][1]; update(); toTop(); });
     bar.append(select);
   }
   bar.hidden = false;

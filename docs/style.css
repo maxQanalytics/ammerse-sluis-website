@@ -43,3 +43,4 @@ time{font-size:15px;color:var(--soft)}
 article .tags{margin:0 0 8px}
 .filters select{font:inherit;font-size:16px;padding:7px 12px;border:1px solid var(--accent);border-radius:8px;background:#fff;color:var(--accent);margin-left:auto}
 @media (max-width:640px){.filters select{margin-left:0}}
+.filters.sticky{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;margin-top:0;margin-bottom:0}

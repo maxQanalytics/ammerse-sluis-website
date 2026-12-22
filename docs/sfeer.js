@@ -62,14 +62,16 @@
     });
     const tip = L.tooltip({ className: 'preview', opacity: 1 }).setContent(preview);
     const show = () => {
-      // Open towards the middle, so the preview stays inside the map.
+      // Open beside the pin, on the side with the most room, and keep the whole preview inside the map.
       const at = map.latLngToContainerPoint(p.marker.getLatLng()).add(p.shift);
-      const { x, y } = at;
-      const size = map.getSize();
-      const side = x < 160 ? 'right' : x > size.x - 160 ? 'left' : y < size.y / 2 ? 'bottom' : 'top';
-      tip.options.direction = side;
-      tip.options.offset = { right: [26, 0], left: [-26, 0], bottom: [0, 26], top: [0, -26] }[side];
+      const room = map.getSize();
+      const right = at.x < room.x / 2;
+      tip.options.direction = right ? 'right' : 'left';
       tip.setLatLng(map.containerPointToLatLng(at)).addTo(map);
+      const half = tip.getElement().offsetHeight / 2 + 14;
+      const y = Math.min(Math.max(at.y, half), Math.max(half, room.y - half));
+      tip.options.offset = [right ? 34 : -34, y - at.y];
+      tip.update();
     };
     const hide = () => tip.remove();
     p.marker.on('add', () => {

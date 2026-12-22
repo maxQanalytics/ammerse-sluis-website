@@ -13,10 +13,10 @@
   const box = document.querySelector('.map');
   box.hidden = false;
   list.hidden = true;
-  const map = L.map(box, { minZoom: 12, maxZoom: 19, maxBounds: [[51.87, 4.70], [51.98, 4.94]] });
+  const map = L.map(box, { minZoom: 12, maxZoom: 21, maxBounds: [[51.87, 4.70], [51.98, 4.94]] });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-  L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: 'Kaart: <a href="https://www.pdok.nl">Kadaster / PDOK</a>',
+  L.tileLayer('https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg', {
+    maxZoom: 21, attribution: 'Luchtfoto: <a href="https://www.pdok.nl">PDOK</a> / Beeldmateriaal.nl',
   }).addTo(map);
   map.setView([51.9219, 4.8126], box.clientWidth > 700 ? 17 : 16);
 

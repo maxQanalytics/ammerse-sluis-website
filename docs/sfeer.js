@@ -21,7 +21,7 @@
   map.setView([51.9219, 4.8126], box.clientWidth > 700 ? 17 : 16);
 
   // Pins that would overlap are pushed apart on the screen; zooming in brings them to their own spot.
-  const size = 50;
+  const size = 40;
   const spread = () => {
     const shown = photos.filter((p) => map.hasLayer(p.marker));
     for (const p of shown) {
@@ -44,8 +44,8 @@
     for (const p of shown) {
       p.shift = p.at.subtract(p.home);
       const { style } = p.marker.getElement();
-      style.marginLeft = `${p.shift.x - 24}px`;
-      style.marginTop = `${p.shift.y - 24}px`;
+      style.marginLeft = `${p.shift.x - 19}px`;
+      style.marginTop = `${p.shift.y - 19}px`;
     }
   };
   map.on('zoomend', spread);
@@ -59,7 +59,7 @@
     preview.style.transform = `rotate(${[-4, 2.5, -1.5, 4.5, -3, 3.5, -5, 1.5][photos.indexOf(p) % 8]}deg)`;
     preview.append(img.cloneNode(), ...caption.cloneNode(true).childNodes);
     p.marker = L.marker([p.figure.dataset.lat, p.figure.dataset.lon], {
-      icon: L.divIcon({ className: 'pin', html: dot, iconSize: [48, 48] }), alt: img.alt, riseOnHover: true,
+      icon: L.divIcon({ className: 'pin', html: dot, iconSize: [38, 38] }), alt: img.alt, riseOnHover: true,
     });
     const tip = L.tooltip({ className: 'preview', opacity: 1 }).setContent(preview);
     const show = () => {
@@ -71,7 +71,7 @@
       tip.setLatLng(map.containerPointToLatLng(at)).addTo(map);
       const half = tip.getElement().offsetHeight / 2 + 14;
       const y = Math.min(Math.max(at.y, half), Math.max(half, room.y - half));
-      tip.options.offset = [right ? 34 : -34, y - at.y];
+      tip.options.offset = [right ? 29 : -29, y - at.y];
       tip.update();
     };
     const hide = () => tip.remove();

@@ -87,7 +87,7 @@ def stamp(m):
     digest = hashlib.sha256(open('docs/' + m[2], 'rb').read()).hexdigest()[:8]
     return f'{m[1]}"{m[2]}?v={digest}"'
 
-fill('lenen', map(lending, load('lenen')))
+fill('uitlenen', map(lending, load('uitlenen')))
 fill('beeld', map(photo, load('beeld')))
 items = sorted(load('nieuws'), key=lambda item: item['datum'], reverse=True)
 fill('nieuws', map(news, items))

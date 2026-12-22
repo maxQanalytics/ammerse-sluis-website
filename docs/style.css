@@ -181,7 +181,14 @@ nav a:not([aria-current]){padding-left:0;padding-right:0}
 .latest,.street{grid-template-columns:1fr;gap:24px}
 .labels span{font-size:16px;padding:2px 8px 3px}
 .labels .water{font-size:14px}
-.filters select{margin-left:0}
+/* filters: one line to swipe, the counter stays at the right edge */
+.filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:8px;margin:0 calc(-1*var(--gut));padding:6px 0 6px var(--gut)}
+.filters::-webkit-scrollbar{display:none}
+.filters>*{flex:none}
+.filters button,.filters select{height:40px;padding:0 14px;font-size:16px}
+.filters select,.filters .count + select{margin-left:0;margin-right:var(--gut)}
+.filters .count{order:1;margin-left:4px;position:sticky;right:0;display:flex;align-items:center;height:40px;padding:0 var(--gut) 0 12px;background:var(--bg);box-shadow:-10px 0 10px -2px var(--bg)}
+.filters:has(.count) select{margin-right:0}
 .news article{grid-template-columns:auto auto 1fr;grid-template-rows:none;column-gap:10px;align-items:center}
 .news article>*{grid-column:auto;grid-row:1}
 .news article h3{grid-column:1/-1;grid-row:2;margin:3px 0}
@@ -190,7 +197,7 @@ nav a:not([aria-current]){padding-left:0;padding-right:0}
 .sources ul{columns:1}
 .history section{grid-template-columns:1fr}
 .history section>div{padding-left:18px;padding-bottom:20px}
-.mood .map{height:max(400px,calc(100dvh - 256px))}
+.mood .map{height:max(400px,calc(100dvh - 232px))}
 .then-now{height:400px}
 .history>figure{margin-left:0}
 .history>figure img{aspect-ratio:12/5}
@@ -198,4 +205,5 @@ nav a:not([aria-current]){padding-left:0;padding-right:0}
 .year{text-align:left;padding-left:18px;border-left:4px solid var(--gold);font-size:22px;color:var(--soft)}
 }
 @media (max-width:370px){nav a{font-size:14.5px}}
+@media (max-width:345px){nav a{font-size:13.5px;padding-left:7px;padding-right:7px}}
 @media (max-height:480px){:root{--mast:0px;--strip:0px}.mast,.strip{position:static}}

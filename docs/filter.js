@@ -53,7 +53,7 @@
     b.type = 'button';
     b.dataset.tag = t;
     b.textContent = t || 'Alles';
-    b.addEventListener('click', () => { tag = t; update(); toTop(); });
+    b.addEventListener('click', () => { tag = t; update(); toTop(); bar.scrollTo({ left: b.offsetLeft - 60, behavior: 'smooth' }); });
     bar.append(b);
   }
   bar.append(count);

@@ -1,6 +1,10 @@
 /* Colours: gold and black from the arms of Groot-Ammers, blue from the water in the Sluis arms. */
-@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-600.woff2) format("woff2");font-weight:600;font-display:block}
+/* stand-ins with the same width, so nothing moves while the fonts load */
+@font-face{font-family:"Sans stand-in";src:local("Arial"),local("ArialMT");font-weight:400;size-adjust:93%}
+@font-face{font-family:"Sans stand-in";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 700;size-adjust:90.1%}
+@font-face{font-family:"Slab stand-in";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:600;size-adjust:85.2%}
 :root{
 /* heights of the bars that stay in view while scrolling */
 --mast:52px;--strip:55px;
@@ -12,9 +16,9 @@ color-scheme:light;--gold:#f6c81e;--gold-deep:#eab90c;--gold-pale:#fdf1bf;--ink:
 html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--mast) + var(--strip) + 8px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",Arial,sans-serif}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Sans stand-in",Arial,sans-serif}
 main{flex:1 0 auto}
-h1,h2,h3,.brand b,.year{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1,h2,h3,.brand b,.year{font-family:"Zilla Slab","Slab stand-in",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
 h2{font-size:30px;margin-bottom:14px}
 h3{font-size:20px}
 p{margin:0 0 14px;max-width:68ch}
@@ -61,13 +65,13 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 time{font-size:15px;color:var(--soft)}
 .street{display:grid;grid-template-columns:3fr 2fr;gap:44px;align-items:center}
 .labels{position:relative}
-.labels span{position:absolute;transform:translate(-50%,-50%);padding:3px 11px 4px;border-radius:3px;background:var(--gold);color:var(--ink);font:600 20px/1.2 "Zilla Slab",Georgia,serif;white-space:nowrap}
-.labels .water{background:var(--blue);color:#fff;font:600 16px/1.3 "Source Sans 3",Arial,sans-serif}
+.labels span{position:absolute;transform:translate(-50%,-50%);padding:3px 11px 4px;border-radius:3px;background:var(--gold);color:var(--ink);font:600 20px/1.2 "Zilla Slab","Slab stand-in",Georgia,serif;white-space:nowrap}
+.labels .water{background:var(--blue);color:#fff;font:600 16px/1.3 "Source Sans 3","Sans stand-in",Arial,sans-serif}
 
 /* Filters and tags */
 .filters{display:flex;flex-wrap:wrap;gap:6px 8px;padding:7px 0;min-height:42px}
 .filters.sticky,.mood .filters{position:sticky;top:calc(var(--mast) + var(--strip));z-index:3;background:var(--bg)}
-.filters button,.filters select{box-sizing:border-box;height:28px;font:600 15px/1 "Source Sans 3",Arial,sans-serif;padding:0 11px;border:1px solid #8b8f96;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer}
+.filters button,.filters select{box-sizing:border-box;height:28px;font:600 15px/1 "Source Sans 3","Sans stand-in",Arial,sans-serif;padding:0 11px;border:1px solid #8b8f96;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer}
 .filters button:hover{background:var(--gold-pale)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .filters select{margin-left:auto}
@@ -111,7 +115,7 @@ main.page{padding:8px var(--gut) 48px}
 .map .pin img{width:100%;height:100%;object-fit:cover}
 .map .preview{padding:0;border:0;background:none;box-shadow:none;white-space:normal}
 .map .preview::before{display:none}
-.preview .polaroid{width:266px;padding:11px 11px 13px;background:#fff;color:var(--ink);text-align:center;font:600 18px/1.2 "Zilla Slab",Georgia,serif;box-shadow:0 5px 20px rgba(0,0,0,.4)}
+.preview .polaroid{width:266px;padding:11px 11px 13px;background:#fff;color:var(--ink);text-align:center;font:600 18px/1.2 "Zilla Slab","Slab stand-in",Georgia,serif;box-shadow:0 5px 20px rgba(0,0,0,.4)}
 .preview .polaroid img{width:100%;height:auto;max-height:260px;object-fit:cover;margin-bottom:10px}
 .preview b,.preview time{display:block}
 .preview time{margin-top:3px;font-size:15px;color:var(--soft)}

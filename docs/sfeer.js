@@ -4,7 +4,6 @@
   const seasons = ['Winter', 'Lente', 'Zomer', 'Herfst'];
   const list = document.querySelector('.photos');
   const bar = document.querySelector('.filters');
-  const empty = document.querySelector('.no-results');
   const photos = [...list.querySelectorAll('figure')].map((figure) => {
     const [year, month] = figure.querySelector('time').dateTime.split('-');
     return { figure, year, season: seasons[Math.floor((month % 12) / 3)] };
@@ -92,13 +91,11 @@
   let year = '';
   const update = () => {
     for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.season === season);
-    let shown = 0;
     for (const p of photos) {
       const match = (!season || p.season === season) && (!year || p.year === year);
-      if (match) { p.marker.addTo(map); shown++; } else p.marker.remove();
+      if (match) p.marker.addTo(map); else p.marker.remove();
     }
     spread();
-    empty.hidden = shown > 0;
   };
   for (const s of ['', 'Lente', 'Zomer', 'Herfst', 'Winter']) {
     const b = document.createElement('button');

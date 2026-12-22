@@ -107,6 +107,7 @@ main.page{padding:8px var(--gut) 48px}
 .year{font-size:26px;line-height:1.3;text-align:right}
 .history h2{font-size:26px;line-height:1.3;margin-bottom:4px}
 .history figure{margin-top:10px;max-width:570px}
+.history figure.tall{max-width:360px}
 .history>figure{max-width:none;margin:0 0 24px}
 .history>figure img{height:clamp(200px,26vw,320px);object-fit:cover;object-position:50% 78%}
 

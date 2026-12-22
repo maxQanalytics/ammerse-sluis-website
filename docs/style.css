@@ -87,7 +87,6 @@ main.page{padding:8px var(--gut) 48px}
 .lend article p{margin:0;max-width:none;line-height:1.45}
 .lend .tags{margin-top:6px!important;font-size:15px;color:var(--soft)}
 .lend .tags span{margin-right:8px;color:var(--ink)}
-.lend h2{font-size:24px;margin:0;padding:24px 0 6px;border-top:1px solid var(--line)}
 
 /* History */
 .history{padding-top:18px!important}

@@ -18,7 +18,7 @@
   L.tileLayer('https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: 'Kaart: <a href="https://www.pdok.nl">Kadaster / PDOK</a>',
   }).addTo(map);
-  map.setView([51.9215, 4.8135], box.clientWidth > 700 ? 16 : 15);
+  map.setView([51.9219, 4.8126], box.clientWidth > 700 ? 17 : 16);
 
   // Pins that would overlap are pushed apart on the screen; zooming in brings them to their own spot.
   const size = 50;

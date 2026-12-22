@@ -58,8 +58,6 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 time{font-size:15px;color:var(--soft)}
 .street{display:grid;grid-template-columns:3fr 2fr;gap:44px;align-items:center}
 .map text{font-family:"Zilla Slab",Georgia,serif;font-weight:600;fill:#fff;stroke:#17191c;stroke-width:9px;paint-order:stroke;stroke-linejoin:round}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.row img{aspect-ratio:4/3;object-fit:cover}
 
 /* Filters and tags */
 .filters{display:flex;flex-wrap:wrap;gap:6px 8px;padding:7px 0}
@@ -137,7 +135,7 @@ nav a{padding:6px 10px 7px;font-size:16px}
 .hero .star{left:-120px;width:520px}
 .hero figure img{position:static;aspect-ratio:4/3;height:auto}
 .band{padding-top:34px;padding-bottom:34px}
-.latest,.street,.row{grid-template-columns:1fr;gap:24px}
+.latest,.street{grid-template-columns:1fr;gap:24px}
 .filters select{margin-left:0}
 .news article{grid-template-columns:auto auto 1fr;grid-template-rows:none;column-gap:10px;align-items:center}
 .news article>*{grid-column:auto;grid-row:1}

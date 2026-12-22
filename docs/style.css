@@ -45,7 +45,7 @@ nav a[aria-current]{background:var(--bg);color:var(--ink)}
 .hero h1{font-size:clamp(52px,7vw,84px);line-height:1}
 .hero .text p{font-size:22px;line-height:1.4;margin:14px 0 26px;max-width:26ch}
 .hero figure{position:relative}
-.hero figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 62%}
+.hero figure img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:38% 50%}
 .hero figcaption{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-size:14px;padding:6px 14px}
 .button{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:18px;padding:11px 20px;border-radius:3px;text-decoration:none;margin:0 10px 10px 0}
 .button:hover{background:#33373d}

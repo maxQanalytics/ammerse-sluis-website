@@ -3,7 +3,7 @@
 Website about the street Sluis in Groot-Ammers. Plain HTML, no build step, text in Dutch.
 
 - Pages: Home, Nieuws, Uitlenen, Geschiedenis; the menu is repeated in each HTML file, shared styling in `docs/style.css`. News items are short summaries in our own words with a link to the source; `docs/preview.js` shows that source page in a hover window (framed without scripts, so no cookie pop-up). Do not copy photos from news sites.
-- History pictures are small; `docs/zoom.js` opens them large on click and closes on the next click.
+- History pictures are small; `docs/zoom.js` opens them (and the Uitlenen photos) large on click and closes on the next click.
 - Coat of arms: `docs/img/wapen.svg` is design B (black star of Groot-Ammers) from `design/wapen/v0.1.1/`; new designs get a new version folder.
 - Design: gold and black from the arms of Groot-Ammers, blue for the top bar (current page = white tab, option A in `design/kop/v0.1.1/`) and links; no yellow bar on the inner pages; colours and fonts at the top of `docs/style.css`, fonts self-hosted in `docs/fonts/` (Zilla Slab, Source Sans 3, both OFL). Page titles stay small, news and lending stay compact. Earlier designs are git tags `design-v*`.
 - Run `python3 version.py` before committing: it copies the three newest news items to the homepage and stamps css/js links with a hash so browsers pick up changes.

@@ -1,4 +1,4 @@
-// Click a picture on the history page to see it large; click again (or Escape) to make it small.
+// Click a picture on the history or lending page to see it large; click again (or Escape) to make it small.
 (() => {
   const dialog = document.createElement('dialog');
   dialog.className = 'zoomed';
@@ -15,7 +15,10 @@
   const move = (direction) => {
     const a = thumb.getBoundingClientRect();
     const b = big.getBoundingClientRect();
-    const small = { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` };
+    const scale = a.width / b.width;
+    // The lending pictures are cropped when small, so line up the middle.
+    const top = a.top + (a.height - b.height * scale) / 2;
+    const small = { transform: `translate(${a.left - b.left}px, ${top - b.top}px) scale(${scale})` };
     const timing = { duration, easing: 'ease-out', direction, fill: 'both' };
     dialog.animate([{ backgroundColor: 'transparent' }, {}], timing);
     caption.animate([{ opacity: 0 }, {}], timing);
@@ -25,7 +28,8 @@
     thumb = img;
     big.src = img.currentSrc || img.src;
     big.alt = img.alt;
-    caption.replaceChildren(...(img.closest('figure').querySelector('figcaption')?.cloneNode(true).childNodes || []));
+    const text = img.closest('figure, article').querySelector('figcaption, h3');
+    caption.replaceChildren(...(text?.cloneNode(true).childNodes || []));
     await big.decode().catch(() => {});
     dialog.showModal();
     dialog.focus(); // keeps the focus ring off the source link
@@ -42,7 +46,7 @@
     }, duration);
   };
 
-  for (const img of document.querySelectorAll('.history figure img')) {
+  for (const img of document.querySelectorAll('.history figure img, .lend article > img')) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'zoom';

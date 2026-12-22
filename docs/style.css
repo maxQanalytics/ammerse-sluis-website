@@ -111,7 +111,7 @@ main.page{padding:8px var(--gut) 48px}
 .history>figure{max-width:none;margin:0 0 24px}
 .history>figure img{height:clamp(200px,26vw,320px);object-fit:cover;object-position:50% 78%}
 
-.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom{display:block;align-self:start;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .zoom:hover img{filter:brightness(1.06)}
 .zoomed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px;border:0;background:rgba(23,25,28,.96);cursor:zoom-out;overflow:hidden;outline:0}
 .zoomed[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}

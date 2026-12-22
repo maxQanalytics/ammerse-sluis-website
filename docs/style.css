@@ -1,3 +1,4 @@
+html{scrollbar-gutter:stable}
 :root{--ink:#1d2b2a;--soft:#53625f;--line:#d5ddda;--bg:#fbfcfb;--accent:#1f5f5b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}

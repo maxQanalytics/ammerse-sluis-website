@@ -173,7 +173,7 @@ main{background:var(--bg)}
 .strip{position:static}
 .brand{padding:6px 0 6px}
 .brand img{height:32px}
-nav{width:100%;display:grid;grid-template-columns:2.57em 3.17em 3.69em 2.45em 5.68em;justify-content:space-between;gap:0;font-size:16px;white-space:nowrap}
+nav{width:100%;display:grid;grid-template-columns:2.57em 3.17em 2.77em 2.45em 5.68em;justify-content:space-between;gap:0;font-size:16px;white-space:nowrap}
 /* fixed column per word (width of the word in em) and a white tab that takes no room: nothing moves between pages */
 nav a{padding:6px 0 7px}
 nav a[aria-current]{padding-left:8px;padding-right:8px;margin:0 -8px}

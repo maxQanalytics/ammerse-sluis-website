@@ -111,7 +111,7 @@ main.page{padding:8px var(--gut) 48px}
 .preview b,.preview time{display:block}
 .preview time{margin-top:3px;font-size:15px;color:var(--soft)}
 .map .leaflet-control-attribution{font-size:12px}
-.zoomed time{margin-left:8px;opacity:.75}
+.zoomed time{margin-left:8px;color:#fff;opacity:.85}
 
 /* History */
 .history section div p{margin-top:0;margin-bottom:10px}
@@ -137,10 +137,15 @@ main.page{padding:8px var(--gut) 48px}
 
 .zoom{display:block;align-self:start;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .zoom:hover img{filter:brightness(1.06)}
-.zoomed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px;border:0;background:rgba(23,25,28,.96);cursor:zoom-out;overflow:hidden;outline:0}
+.zoomed{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px;border:0;background:rgba(23,25,28,.96);cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23fff' stroke='%2317191c' stroke-width='2'/%3E%3Cpath d='M14 14l12 12M26 14L14 26' stroke='%2317191c' stroke-width='3'/%3E%3C/svg%3E") 20 20,pointer;overflow:hidden;outline:0}
 .zoomed[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .zoomed::backdrop{background:none}
-.zoomed img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 110px);transform-origin:0 0}
+.zoomed .frame{flex:none;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in;transform-origin:0 0;touch-action:none}
+.zoomed .frame[aria-pressed=true]{cursor:zoom-out}
+.zoomed .frame:focus-visible,.zoomed .cross:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.zoomed img{width:auto;height:auto;max-width:calc(100vw - 40px);max-height:calc(100dvh - 110px);transition:transform .25s ease-out}
+.zoomed .cross{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%2317191c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/24px no-repeat;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.zoomed img{transition:none}}
 .zoomed p,.zoomed a{color:#fff}
 .zoomed p{margin:0;max-width:none;text-align:center}
 

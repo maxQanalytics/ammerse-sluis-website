@@ -1,5 +1,6 @@
 // Click a picture to see it large. Clicking the large photo zooms in and out;
-// clicking beside it, the cross or Escape closes it.
+// clicking beside it, the cross or Escape closes it. On Uitlenen the arrow keys and the
+// arrow buttons go to the previous or next item, within the chosen filter.
 (() => {
   const dialog = document.createElement('dialog');
   dialog.className = 'zoomed';
@@ -14,7 +15,15 @@
   cross.type = 'button';
   cross.className = 'cross';
   cross.setAttribute('aria-label', 'Sluiten');
-  dialog.append(frame, caption, cross);
+  const arrows = [['Vorige', -1], ['Volgende', 1]].map(([label, by]) => {
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.className = by < 0 ? 'step back' : 'step';
+    arrow.setAttribute('aria-label', label);
+    arrow.addEventListener('click', () => step(by));
+    return arrow;
+  });
+  dialog.append(frame, caption, ...arrows, cross);
   document.body.append(dialog);
   const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260;
   let thumb = null;
@@ -73,12 +82,38 @@
     look(finger.spot[0] - dx / width / (scale - 1), finger.spot[1] - dy / height / (scale - 1));
   });
 
-  const open = async (img, text = img.closest('figure, article').querySelector('figcaption, h3')) => {
+  const captionOf = (img) => img.closest('figure, article').querySelector('figcaption, h3');
+  const largeOf = (img) => img.dataset.large || img.currentSrc || img.src;
+  const fill = (img, text) => {
     thumb = img;
-    big.src = img.dataset.large || img.currentSrc || img.src;
+    big.src = largeOf(img);
     big.alt = img.alt;
     zoom(false);
     caption.replaceChildren(...(text?.cloneNode(true).childNodes || []));
+  };
+
+  // The lending pictures that the filter shows now, in the order of the page.
+  const series = () => [...document.querySelectorAll('.lend article:not([hidden]) .zoom img')];
+  let target = null; // the picture asked for last, so quick presses keep counting
+  const step = async (by) => {
+    const all = series();
+    const at = all.indexOf(target);
+    if (closing || at < 0 || all.length < 2) return;
+    const img = all[(at + by + all.length) % all.length];
+    target = img;
+    const ready = new Image();
+    ready.src = largeOf(img);
+    await ready.decode().catch(() => {});
+    if (target !== img || closing || !dialog.open) return;
+    fill(img, captionOf(img));
+    img.scrollIntoView({ block: 'nearest', behavior: 'instant' }); // closing shrinks the photo to its place on the page
+  };
+
+  const open = async (img, text = captionOf(img)) => {
+    target = img;
+    fill(img, text);
+    const all = series();
+    for (const arrow of arrows) arrow.hidden = !all.includes(img) || all.length < 2;
     await big.decode().catch(() => {});
     dialog.showModal();
     dialog.focus(); // keeps the focus ring off the source link
@@ -91,6 +126,7 @@
     move('reverse');
     setTimeout(() => {
       dialog.close();
+      thumb.closest('.zoom')?.focus({ preventScroll: true });
       dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel());
       closing = false;
     }, duration);
@@ -107,6 +143,12 @@
     button.append(img);
     button.addEventListener('click', () => open(img));
   }
-  dialog.addEventListener('click', (e) => { if (!e.target.closest('a, .frame')) close(); });
+  dialog.addEventListener('click', (e) => { if (!e.target.closest('a, .frame, .step')) close(); });
+  dialog.addEventListener('keydown', (e) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!by || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    step(by);
+  });
   dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 })();

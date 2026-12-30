@@ -151,9 +151,11 @@ main.page{padding:8px var(--gut) 48px}
 .zoomed::backdrop{background:none}
 .zoomed .frame{flex:none;padding:0;border:0;background:none;overflow:hidden;cursor:var(--cursor-in);transform-origin:0 0;touch-action:none}
 .zoomed .frame[aria-pressed=true]{cursor:var(--cursor-out)}
-.zoomed .frame:focus-visible,.zoomed .cross:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.zoomed .frame:focus-visible,.zoomed .cross:focus-visible,.zoomed .step:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .zoomed img{width:auto;height:auto;max-width:calc(100vw - 40px);max-height:calc(100dvh - 110px);transition:transform .25s ease-out}
 .zoomed .cross{position:absolute;top:14px;right:14px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%2317191c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/24px no-repeat;cursor:pointer}
+.zoomed .step{position:absolute;top:calc(50% - 22px);right:14px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317191c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") center/24px no-repeat;cursor:pointer}
+.zoomed .back{right:auto;left:14px;transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.zoomed img{transition:none}}
 .zoomed p,.zoomed a{color:#fff}
 .zoomed p{margin:0;max-width:none;text-align:center}
